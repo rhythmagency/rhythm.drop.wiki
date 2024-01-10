@@ -101,3 +101,33 @@ index++;
 HTML attributes provided by drop-component are passed through to the view name and can be outputted using the `drop-attributes` tag helper.
 
 The values will be found in the `ComponentMetaData.Attributes` property.
+
+## drop-image
+
+Renders a `IImage` object.
+
+### Tag Requirements
+
+Must use a `drop-image` without a closing tag.
+
+### Properties
+
+| Name | Type | Required | Notes |
+| --- | --- | --- | --- |
+| model | `IImage?` | Yes | |
+| render-mode | `RenderMode` | No | Instructs the tag helper renderer how to load the image (e.g. Default&ast;, Eager or Lazy) |
+
+&ast; Default is up to the tag helper renderer to decide.
+
+### Usage
+
+```razor
+@* output an image with the default loading option *@
+<drop-image model="Model.Image" />
+
+@* output a lazy image *@
+<drop-image model="Model.Image" render-mode="Lazy" />
+
+@* output a image with attributes *@
+<drop-image model="Model.Image" class="hero-image" />
+```
