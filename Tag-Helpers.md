@@ -38,7 +38,7 @@ Must use a `drop-components` without a closing tag.
 
 | Name | Type | Required | Notes |
 | --- | --- | --- | --- |
-| model | `IReadOnlyCollection<IComponent>` | Yes | If any empty collection is provided the default tag helper renderer will not rendered any output. |
+| model | `IReadOnlyCollection<IComponent>` | Yes | If an empty collection is provided the default tag helper renderer will not rendered any output. |
 | level | `int` | No | The level to render the current components at. This may be useful for components that are rendered differently when nested |
 | tag-name | `string?` | No | The container tag helper to wrap this collection of components in. The default tag helper render will not output a tag if there is no value provided. If attributes are provided a value for this property will be required so they can be rendered too |
 | theme | `string?` | No | Theme used to render this collection. Used as a part of the view finding process. If no value is provided the default theme will be used instead. |
