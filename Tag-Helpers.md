@@ -1,0 +1,103 @@
+.net Tag helpers are key to rendering Rhythm Drop web features.
+
+These tag helpers are intended to provide the developer with a common markup entry point. Most tag helpers will have an accompanying tag helper renderer which allows the developer to override how the tag helper will modify the `TagHelperOutput`. In all cases a default implementation of a tag helper renderer will be provided.
+
+## drop-attributes
+
+Outputs a `IHtmlAttributeCollection` as a HTML attributes. It is generally recommended to use regular markup attributes but in some cases the markup is not available to the developer to modify. In this scenario attributes will be provided programmatically.
+
+### Tag Requirements
+
+None. This will work with any HTML element.
+
+### Properties
+
+| Name | Type | Required | Notes |
+| --- | --- | --- | --- |
+| drop-attributes | `IHtmlAttributeCollectionBase` | Yes | |
+
+### Usage
+
+```razor
+<div drop-attributes="Model.Attributes">
+ <h2>My Section</h2>
+</div>
+```
+
+## drop-components
+
+Renders a read only collection of `IComponent` objects.
+
+The component will be wrapped in a ComponentMetaData<TComponentType> class. This class contains additional meta data such as the component's level, position within the collection, the theme and any attributes passed through.
+
+### Tag Requirements
+
+Must use a `drop-components` without a closing tag.
+
+### Properties
+
+| Name | Type | Required | Notes |
+| --- | --- | --- | --- |
+| model | `IReadOnlyCollection<IComponent>` | Yes | |
+| level | `int` | No | The level to render the current components at. This may be useful for components that are rendered differently when nested |
+| tag-name | `string?` | No | The container tag helper to wrap this collection of components in. The default tag helper render will not output a tag if there is no value provided. If attributes are provided a value for this property will be required so they can be rendered too |
+| theme | `string?` | No | Theme used to render this collection. Used as a part of the view finding process. If no value is provided the default theme will be used instead. |
+
+### Usage
+
+```razor
+@* output components without a wrapping tag *@
+<drop-components model="Model.Components" />
+
+@* output components without a wrapping tag, a custom theme and level of 2 *@
+<drop-components model="Model.Components" theme="CustomTheme" level="2" />
+
+@* output components with a wrapping tag and attributes *@
+<drop-components model="Model.Components" tag-name="section" class="section-content" data-target="content" />
+```
+
+## drop-component
+
+Renders a single `IComponent` object.
+
+### Tag Requirements
+
+Must use a `drop-component` without a closing tag.
+
+The component will be wrapped in a ComponentMetaData<TComponentType> class. This class contains additional meta data such as the component's level, position within the collection, the theme and any attributes passed through.
+
+A single component with no property overrides to the index or position will be treated in the same way as a collection of one component.
+
+### Properties
+
+| Name | Type | Required | Notes |
+| --- | --- | --- | --- |
+| model | `IReadOnlyCollection<IComponent>` | Yes | |
+| level | `int` | No | The level to render the current component at. This may be useful for manually rendering a collection of components that are rendered differently when nested. |
+| index | `int` | No | The index of the current component at. This may be useful for manually rendering a collection of components. |
+| total | `int` | No | The total number of components within a collection.  This may be useful for manually rendering a collection of components. |
+| theme | `string?` | No | Theme used to render this model. Used as a part of the view finding process. If no value is provided the default theme will be used instead. |
+
+### Usage
+
+```razor
+@* output a component *@
+<drop-component model="Model.Component" />
+
+@* output a component with a custom theme and level of 2 *@
+<drop-component model="Model.Component" theme="CustomTheme" level="2" />
+
+@* manually rendering a collection components *@
+@{
+var total = Model.Components.Count();
+var index = 0;
+}
+@foreach (var component in Model.Components) {
+<drop-component model="component" index="@index" total="@total" class="content-item" data-target="item" />
+index++;
+}
+```
+
+HTML attributes provided by drop-component are passed through to the view name and can be outputted using the `drop-attributes` tag helper.
+
+The values will be found in the `ComponentMetaData.Attributes` property.
