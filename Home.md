@@ -4,7 +4,8 @@ Rhythm Drop is a .net library for data building and rendering of common web feat
 
 ## Getting started
 
-TBC
+- [Installation](/rhythmagency/rhythm.drop/wiki/Installation)
+- [Configuration](/rhythmagency/rhythm.drop/wiski/Configuration)
 
 ## Advanced
 
