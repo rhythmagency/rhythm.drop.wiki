@@ -139,3 +139,43 @@ Must use a `drop-image` without a closing tag.
 @* output a image with attributes *@
 <drop-image model="Model.Image" class="hero-image" />
 ```
+
+## drop-link
+
+**TagHelperRenderer:** `IDropLinkTagHelperRenderer`.
+
+Renders a `ILink` object.
+
+drop-link supports rendering as a link or wrapping other content in a link.
+
+By default, when used as a wrapping element the tag label will not be rendered in favor of the provided child content. If the link is null the tag won't render the wrapping tag but child content will still be rendered.
+
+By default, when used without a closing tag the link will be rendered and the label will be used. If the link is null the tag won't be rendered.
+
+If the provided link is a `IModalLink` the `IModal` content will be persisted by this tag helper before it is sent to the tag helper renderer for rendering. There is no need to manually persist the content beforehand.
+
+### Tag Requirements
+
+Must use a `drop-link` tag with or without a closing tag.
+
+### Properties
+
+| Name | Type | Required | Notes |
+| --- | --- | --- | --- |
+| model | `ILink?` | Yes | This field is required and is nullable to allow for data binding flexibility. If the object is null it will not be rendered. |
+
+### Usage
+
+```razor
+@* output a link with the default loading option *@
+<drop-link model="Model.Link" />
+
+@* output a link with attributes *@
+<drop-link model="Model.Link" class="primary-cta" />
+
+@* output a link which wraps other content *@
+<drop-link model="Model.Link">
+  <span>Lorem Ipsum!</span>
+</drop-link>
+```
+
