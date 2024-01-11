@@ -4,6 +4,8 @@ These tag helpers are intended to provide the developer with a common markup ent
 
 ## drop-attributes
 
+**TagHelperRenderer:** none.
+
 Outputs a `IHtmlAttributeCollection` as a HTML attributes. It is generally recommended to use regular markup attributes but in some cases the markup is not available to the developer to modify. In this scenario attributes will be provided programmatically.
 
 ### Tag Requirements
@@ -25,6 +27,8 @@ None. This will work with any HTML element.
 ```
 
 ## drop-components
+
+**TagHelperRenderer:** `IDropComponentsTagHelperRenderer`.
 
 Renders a read only collection of `IComponent` objects.
 
@@ -57,6 +61,8 @@ Must use a `drop-components` without a closing tag.
 ```
 
 ## drop-component
+
+**TagHelperRenderer:** `IDropComponentsTagHelperRenderer`.
 
 Renders a single `IComponent` object.
 
@@ -103,6 +109,8 @@ HTML attributes provided by drop-component are passed through to the view name a
 The values will be found in the `ComponentMetaData.Attributes` property.
 
 ## drop-image
+
+**TagHelperRenderer:** `IDropImageTagHelperRenderer`.
 
 Renders a `IImage` object.
 
