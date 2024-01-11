@@ -10,7 +10,8 @@ Each builder can be injected by a factory to create a new builder instance.
 
 **An image with dimensions**
 ```csharp
-var image = _imageBuilderFactory.Create()
+var image = _imageBuilderFactory
+    .Create()
     .WithAltText("My Image")
     .AndUrl("/my-image.jpg")
     .AddDimensions(600, 400)
@@ -26,8 +27,9 @@ List<IImageSource> imageSources =
     new ImageSource("/my-image-m.jpg", new MinMaxWidthRangeImageSourceMediaQuery(768, 991)),
     new ImageSource("/my-image-l.jpg", new MinMaxWidthRangeImageSourceMediaQuery(992, default))
 ];
-var image = _imageBuilderFactory.Create()
-    .WithAltText(altTextValue)
+var image = _imageBuilderFactory
+    .Create()
+    .WithAltText("My Image")
     .AndUrl("/my-image-fallback.jpg")
     .AddDimensions(600, 400)
     .AddSources(imageSources)
