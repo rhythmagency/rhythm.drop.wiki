@@ -27,6 +27,10 @@ For modifications there is an overload which supports a `IRhythmDropBuilder` for
 builder
     .AddRhythmDrop((dropBuilder) =>
     {
+      /*
+       * boilerplate dependencies (only needs to be called the first time AddRhythmDrop(configure) is called).
+       * if AddRhythmDrop() was previously called this will not be needed.
+       */
         dropBuilder.AddInfrastructure();
         dropBuilder.AddWeb();
 
