@@ -219,7 +219,7 @@ Must use a `drop-modals` without a closing tag.
 <drop-modals model="Model.Modals" tag-name="section" class="section-modals" data-target="modals" />
 ```
 
-## drop-component
+## drop-modal
 
 **TagHelperRenderer:** `IDropComponentsTagHelperRenderer`. (used under the hood as `IModal` inherit from `IComponent`).
 
