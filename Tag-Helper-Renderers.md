@@ -1,5 +1,7 @@
 Tag Helper Renderers are a way for developers to modify how a drop tag helper is rendered. A default tag helper renderer will always be provided by Rhythm Drop but in certain cases a developer may need to modify how things are rendered which are beyond the scope of what this library has to offer.
 
+## Adding your own
+
 Each tag helper renderer can be overridden at startup within the AddRhythmDrop builder call.
 
 ```csharp
