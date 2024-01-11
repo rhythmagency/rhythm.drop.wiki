@@ -247,6 +247,7 @@ The modal will be wrapped in a ComponentMetaData<TModalType> class. This class c
 
 @* output a modal with a custom theme and level of 2 *@
 <drop-modal model="Model.Modal" theme="CustomTheme" level="2" />
+```
 
 HTML attributes provided by drop-modal are passed through to the view name and can be outputted using the `drop-attributes` tag helper.
 
