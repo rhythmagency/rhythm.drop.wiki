@@ -35,3 +35,54 @@ var image = _imageBuilderFactory
     .AddSources(imageSources)
     .Build();
 ```
+
+## Links
+
+**Factory:** `ILinkBuilderFactory`
+
+**An anchor link**
+```csharp
+var link = _linkBuilderFactory
+    .Create()
+    .WithLabel("Click Here")
+    .AndUrl("/my-link")
+    .Build();
+```
+
+**An anchor with additional attributes**
+```
+var link = _linkBuilderFactory
+    .Create()
+    .WithLabel("Click Here")
+    .AndUrl("https://some.other/link")
+    .IncludeAttribute("target", "_blank")
+    .IncludeAttribute("rel", "noopener")
+    .Build();
+```
+
+**A modal link**
+```
+IModal modal = CreateModalContent();
+
+var link = _linkBuilderFactory
+    .Create()
+    .WithLabel("Click Here")
+    .AndModal(modal)
+    .Build();
+```
+
+**A modal link with attributes**
+```
+IModal modal = CreateModalContent();
+
+var link = _linkBuilderFactory
+    .Create()
+    .WithLabel("Click Here")
+    .AndModal(modal)
+// This is an attribute of the link not the modal. Modal attributes are assigned separately during IModal creation.
+    .IncludeAttribute("data-link-type", "modal")
+    .Build();
+```
+
+
+
