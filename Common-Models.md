@@ -8,7 +8,7 @@ Used by the following tag helpers:
 * [drop-components](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-components)
 * [drop-component](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-component)
 
-## Image
+## Images
 
 `IImage` represents a single image. This image can have a sourceset, url and alt text.
 
@@ -17,7 +17,7 @@ Building an `IImage` can be done manually or using the `IImageBuilderFactory`.
 Used by the following tag helpers:
 * [drop-image](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-image)
 
-## Link
+## Links
 
 `ILink` represents an interactive element on the page. This could be an anchor tag or `IModalLink` which supports `IModal` content.
 
@@ -26,7 +26,7 @@ Building an `ILink` can be done manually or using the `ILinkBuilderFactory`.
 Used by the following tag helpers:
 * [drop-link](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-link)
 
-## Modal
+## Modals
 
 `IModal` represents pop up content. It can be included as a part of a `IModalLink` or a standalone modal which is displayed by frontend code.
 
