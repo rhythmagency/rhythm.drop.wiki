@@ -1,49 +1,17 @@
-## Startup
+## General Setup
 
-To get started with Rhythm Drop you will be the following;
+For the most update to date information [check the readme](/rhythmagency/rhythm.drop).
 
- - .net 8 web project
- - Install the Rhythm.Drop NuGet package
+## Advanced Setup
 
-Once installed add the following to your Program.cs during the `WebApplicationBuilder` before `Build()` is called.
+In most cases adding Rhythm.Drop to your main web project will be enough to get you up and running. However in certain projects you may want to split your code out into different projects and not include the kitchen sink when doing so.
 
-```csharp
-builder.AddRhythmDrop();
-```
+This table will determine what is where.
 
-Alternatively if you are using Startup.cs `ConfigureServices(IServiceCollection services)` add the following:
-
-```csharp
-public void ConfigureServices(IServiceCollection services) {
-    services.AddRhythmDrop();
-}
-```
-
-## Custom startup
-
-For modifications there is an overload which supports a `IRhythmDropBuilder` for configuring web and infrastructure dependencies. This is a hands off approach so it is recommended you call `AddInfrastructure()` and `AddWeb()` if this is the base project so that other dependencies are registered. Then override your functionality afterwards.
-
-```csharp
-builder
-    .AddRhythmDrop((dropBuilder) =>
-    {
-      /*
-       * boilerplate dependencies (only needs to be called the first time AddRhythmDrop(configure) is called).
-       * if AddRhythmDrop() was previously called this will not be needed.
-       */
-        dropBuilder.AddInfrastructure();
-        dropBuilder.AddWeb();
-
-        dropBuilder.SetComponentMetaDataFactory<MyCustomComponentMetaDataFactory>();
-    });
-```
-
-This overload is also supported by the `IServiceCollection` implementation too.
-
-## Tag Helpers
-
-Rhythm.Drop (via Rhythm.Drop.Web) comes with a collection of Tag Helpers. Register them in your application's _ViewImports.cshtml file:
-
-```razor
-@addTagHelper *, Rhythm.Drop.Web
-```
+| Package                        | Purpose                                                                                                                                                                                                               |
+|--------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Rhythm.Drop                    | Contains everything needed to run and install Rhythm.Drop                                                                                                                                                             |
+| Rhythm.Drop.Models             | Contains only the models used by the rest of the packages. If you only want to build your models manually without any builders you can add this to your project without additional dependencies.                      |
+| Rhythm.Drop.Infrastructure     | Contains factories and data builders for images and links. Also contains component meta data logic. This project contains no web logic.                                                                                                                                      |
+| Rhythm.Drop.Web                | Contains the tag helpers needed to render models. Also references other projects to get this off the ground such as default implementations of key helpers and tag helper renderers.                                  |
+| Rhythm.Drop.Web.Infrastructure | Contains the infrastructure used by the web package without the tag helpers. This package should be added if you have a project which intends to write custom tag helper renderers without including the tag helpers. |
