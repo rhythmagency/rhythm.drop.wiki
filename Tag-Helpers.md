@@ -218,3 +218,36 @@ Must use a `drop-modals` without a closing tag.
 @* output a provided collection of modals with a wrapping tag and attributes *@
 <drop-modals model="Model.Modals" tag-name="section" class="section-modals" data-target="modals" />
 ```
+
+## drop-component
+
+**TagHelperRenderer:** `IDropComponentsTagHelperRenderer`. (used under the hood as `IModal` inherit from `IComponent`).
+
+Renders a single `IModal` object.
+
+### Tag Requirements
+
+Must use a `drop-modal` without a closing tag.
+
+The modal will be wrapped in a ComponentMetaData<TModalType> class. This class contains additional meta data such as the modal's level, the theme and any attributes passed through.
+
+### Properties
+
+| Name | Type | Required | Notes |
+| --- | --- | --- | --- |
+| model | `IModal?` | Yes | This field is required and is nullable to allow for data binding flexibility. If the object is null it will not be rendered. |
+| level | `int` | No | The level to render the current modal at. This may be useful for manually rendering a collection of components that are rendered differently when nested. |
+| theme | `string?` | No | Theme used to render this model. Used as a part of the view finding process. If no value is provided the default theme will be used instead. |
+
+### Usage
+
+```razor
+@* output a modal *@
+<drop-modal model="Model.Modal" />
+
+@* output a modal with a custom theme and level of 2 *@
+<drop-modal model="Model.Modal" theme="CustomTheme" level="2" />
+
+HTML attributes provided by drop-modal are passed through to the view name and can be outputted using the `drop-attributes` tag helper.
+
+The values will be found in the `ComponentMetaData.Attributes` property.
