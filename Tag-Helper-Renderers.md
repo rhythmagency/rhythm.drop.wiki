@@ -1,4 +1,4 @@
-Tag Helper Renderers are a way for developers to modify how a drop tag helper is rendered. A default tag helper renderer will always be provided by Rhythm Drop but in certain cases a developer may need to modify how things are rendered which are beyond the scope of what this library has to offer.
+Tag Helper Renderers are a way for developers to modify how [tag helpers](/rhythmagency/rhythm.drop/wiki/Tag-Helpers) are rendered. A default tag helper renderer will always be provided by Rhythm Drop but in certain cases a developer may need to modify how things are rendered which are beyond the scope of what this library has to offer.
 
 ## Adding your own
 
@@ -6,13 +6,6 @@ Each tag helper renderer can be overridden at startup within the AddRhythmDrop b
 
 ```csharp
 builder.AddRhythmDrop((dropBuilder) => {
-  /*
-   * boilerplate dependencies (only needs to be called the first time AddRhythmDrop(configure) is called).
-   * if AddRhythmDrop() was previously called this will not be needed.
-   */
-  dropBuilder.AddInfrastructure();
-  dropBuilder.AddWeb();
-
   dropBuilder.SetDropImageTagHelperRenderer<MyCustomDropImageTagHelperRenderer>();
 });
 ```
