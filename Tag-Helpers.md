@@ -6,7 +6,7 @@ These tag helpers are intended to provide the developer with a common markup ent
 
 **TagHelperRenderer:** none.
 
-Outputs a `IHtmlAttributeCollection` as a HTML attributes. It is generally recommended to use regular markup attributes but in some cases the markup is not available to the developer to modify. In this scenario attributes will be provided programmatically.
+Outputs a `IHtmlAttributeCollectionBase` as a HTML attributes. It is generally recommended to use regular markup attributes but in some cases the markup is not available to the developer to modify. In this scenario attributes will be provided programmatically.
 
 ### Tag Requirements
 
