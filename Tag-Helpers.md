@@ -179,3 +179,42 @@ Must use a `drop-link` tag with or without a closing tag.
 </drop-link>
 ```
 
+## drop-modals
+
+**TagHelperRenderer:** `IDropComponentsTagHelperRenderer` (used under the hood as `IModal` inherit from `IComponent`).
+
+Renders all persisted `IModal` for the request or optionally a read only collection of `IModal` objects.
+
+The modals will be wrapped in a ComponentMetaData<TComponentType> class. This class contains additional meta data such as the component's level, position within the collection, the theme and any attributes passed through.
+
+### Tag Requirements
+
+Must use a `drop-modals` without a closing tag.
+
+### Properties
+
+| Name | Type | Required | Notes |
+| --- | --- | --- | --- |
+| model | `IReadOnlyCollection<IModal>` | No | If an empty collection is provided the tag helper renderer will attempt to get any persisted modals for the current request. |
+| level | `int` | No | The level to render the current modals at. This may be useful for components within the modals that are rendered differently when nested |
+| tag-name | `string?` | No | The container tag helper to wrap this collection of modals in. The default tag helper render will not output a tag if there is no value provided. If attributes are provided a value for this property will be required so they can be rendered too |
+| theme | `string?` | No | Theme used to render this collection. Used as a part of the view finding process. If no value is provided the default theme will be used instead. |
+
+### Usage
+
+```razor
+@* output request persisted modals without a wrapping tag *@
+<drop-modals />
+
+@* output request persisted modals without a wrapping tag and a custom theme *@
+<drop-modals theme="CustomTheme" level="2" />
+
+@* output request persisted modals with a wrapping tag and attributes *@
+<drop-modals tag-name="section" class="section-modals" data-target="modals" />
+
+@* output a provided collection of modals without a wrapping tag *@
+<drop-modals model="Model.Modals" />
+
+@* output a provided collection of modals with a wrapping tag and attributes *@
+<drop-modals model="Model.Modals" tag-name="section" class="section-modals" data-target="modals" />
+```
