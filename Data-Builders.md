@@ -2,16 +2,15 @@ Rhythm Drops comes with a collection of fluent data builders. These provide comm
 
 The use of these data builders is completely optional and not required for rendering [common models](/rhythmagency/rhythm.drop/wiki/Common-Models) using [Tag Helpers](/rhythmagency/rhythm.drop/wiki/Tag-Helpers).
 
-Each builder can be injected by a factory to create a new builder instance.
+Each builder can be injected by DI.
 
 ## Images
 
-**Factory:** `IImageBuilderFactory`
+**Builder:** `IImageBuilder`
 
 **An image with dimensions**
 ```csharp
-var image = _imageBuilderFactory
-    .Create()
+var image = _imageBuilder
     .WithAltText("My Image")
     .AndUrl("/my-image.jpg")
     .AddDimensions(600, 400)
@@ -27,8 +26,7 @@ List<IImageSource> imageSources =
     new ImageSource("/my-image-m.jpg", new MinMaxWidthRangeImageSourceMediaQuery(768, 991)),
     new ImageSource("/my-image-l.jpg", new MinMaxWidthRangeImageSourceMediaQuery(992, default))
 ];
-var image = _imageBuilderFactory
-    .Create()
+var image = _imageBuilder
     .WithAltText("My Image")
     .AndUrl("/my-image-fallback.jpg")
     .AddDimensions(600, 400)
@@ -38,23 +36,21 @@ var image = _imageBuilderFactory
 
 ## Links
 
-**Factory:** `ILinkBuilderFactory`
+**Builder:** `ILinkBuilder`
 
 **An anchor link**
 ```csharp
-var link = _linkBuilderFactory
-    .Create()
-    .WithLabel("Click Here")
-    .AndUrl("/my-link")
+var link = _linkBuilder
+    .WithUrl("/my-link")
+    .AndLabel("Click Here")
     .Build();
 ```
 
 **An anchor with additional attributes**
 ```
-var link = _linkBuilderFactory
-    .Create()
-    .WithLabel("Click Here")
-    .AndUrl("https://some.other/link")
+var link = _linkBuilder
+    .WithUrl("https://some.other/link")
+    .AndLabel("Click Here")
     .IncludeAttribute("target", "_blank")
     .IncludeAttribute("rel", "noopener")
     .Build();
@@ -64,10 +60,9 @@ var link = _linkBuilderFactory
 ```
 IModal modal = CreateModalContent();
 
-var link = _linkBuilderFactory
-    .Create()
-    .WithLabel("Click Here")
-    .AndModal(modal)
+var link = _linkBuilder
+    .WithModal(modal)
+    .AndLabel("Click Here")
     .Build();
 ```
 
@@ -75,11 +70,9 @@ var link = _linkBuilderFactory
 ```
 IModal modal = CreateModalContent();
 
-var link = _linkBuilderFactory
-    .Create()
-    .WithLabel("Click Here")
-    .AndModal(modal)
-// This is an attribute of the link not the modal. Modal attributes are assigned separately during IModal creation.
+var link = _linkBuilder
+    .WithModal(modal)
+    .AndLabel("Click Here")
     .IncludeAttribute("data-link-type", "modal")
     .Build();
 ```
