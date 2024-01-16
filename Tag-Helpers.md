@@ -46,6 +46,7 @@ Must use a `drop-components` without a closing tag.
 | --- | --- | --- | --- |
 | model | `IReadOnlyCollection<IComponent>` | Yes | If an empty collection is provided the default tag helper renderer will not rendered any output. |
 | level | `int` | No | The level to render the current components at. This may be useful for components that are rendered differently when nested |
+| section | `string?` | No | Provides an optional section of where this component is rendered. |
 | tag-name | `string?` | No | The container tag helper to wrap this collection of components in. The default tag helper render will not output a tag if there is no value provided. If attributes are provided a value for this property will be required so they can be rendered too |
 | theme | `string?` | No | Theme used to render this collection. Used as a part of the view finding process. If no value is provided the default theme will be used instead. |
 
@@ -82,6 +83,7 @@ A single component with no property overrides to the index or position will be t
 | --- | --- | --- | --- |
 | model | `IComponent?` | Yes | This field is required and is nullable to allow for data binding flexibility. If the object is null it will not be rendered. |
 | level | `int` | No | The level to render the current component at. This may be useful for manually rendering a collection of components that are rendered differently when nested. |
+| section | `string?` | No | Provides an optional section of where this component is rendered. |
 | index | `int` | No | The index of the current component at. This may be useful for manually rendering a collection of components. |
 | total | `int` | No | The total number of components within a collection.  This may be useful for manually rendering a collection of components. |
 | theme | `string?` | No | Theme used to render this model. Used as a part of the view finding process. If no value is provided the default theme will be used instead. |
@@ -199,6 +201,7 @@ Must use a `drop-modals` without a closing tag.
 | --- | --- | --- | --- |
 | model | `IReadOnlyCollection<IModal>` | No | If an empty collection is provided the tag helper renderer will attempt to get any persisted modals for the current request. |
 | level | `int` | No | The level to render the current modals at. This may be useful for components within the modals that are rendered differently when nested |
+| section | `string?` | No | Provides an optional section of where this component is rendered. |
 | tag-name | `string?` | No | The container tag helper to wrap this collection of modals in. The default tag helper render will not output a tag if there is no value provided. If attributes are provided a value for this property will be required so they can be rendered too |
 | theme | `string?` | No | Theme used to render this collection. Used as a part of the view finding process. If no value is provided the default theme will be used instead. |
 
@@ -239,6 +242,7 @@ The modal will be wrapped in a ComponentMetaData<TModalType> class. This class c
 | --- | --- | --- | --- |
 | model | `IModal?` | Yes | This field is required and is nullable to allow for data binding flexibility. If the object is null it will not be rendered. |
 | level | `int` | No | The level to render the current modal at. This may be useful for manually rendering a collection of components that are rendered differently when nested. |
+| section | `string?` | No | Provides an optional section of where this component is rendered. |
 | theme | `string?` | No | Theme used to render this model. Used as a part of the view finding process. If no value is provided the default theme will be used instead. |
 
 ### Usage
