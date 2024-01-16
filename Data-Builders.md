@@ -51,8 +51,8 @@ var link = _linkBuilder
 var link = _linkBuilder
     .WithUrl("https://some.other/link")
     .AndLabel("Click Here")
-    .IncludeAttribute("target", "_blank")
-    .IncludeAttribute("rel", "noopener")
+    .SetAttribute("target", "_blank")
+    .SetAttribute("rel", "noopener")
     .Build();
 ```
 
@@ -73,7 +73,7 @@ IModal modal = CreateModalContent();
 var link = _linkBuilder
     .WithModal(modal)
     .AndLabel("Click Here")
-    .IncludeAttribute("data-link-type", "modal")
+    .SetAttribute("data-link-type", "modal")
     .Build();
 ```
 
