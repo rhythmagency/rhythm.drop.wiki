@@ -27,7 +27,7 @@ This feature is used by the `IDefaultThemeHelper`. If you have a custom implemen
 
 ### ViewPathPattern
 
-This is the pattern used to discover component views paths. This contains some required tokens:
+This is the pattern used to discover component views paths. This contains some tokens (**Theme** is optional):
 
  - **Theme**: This token will be replaced by the current theme
  - **ViewName**: This token will be replaced by the current component's view name
