@@ -116,32 +116,99 @@ The values will be found in the `ComponentMetaData.Attributes` property.
 
 **TagHelperRenderer:** `IDropImageTagHelperRenderer`.
 
-Renders a `IImage` object.
+Renders a `IImage` object as an img HTML tag.
 
 ### Tag Requirements
 
-Must use a `drop-image` without a closing tag.
+Must use a `img` with a `drop-model` attribute without a closing tag.
 
 ### Properties
 
 | Name | Type | Required | Notes |
 | --- | --- | --- | --- |
-| model | `IImage?` | Yes | This field is required and is nullable to allow for data binding flexibility. If the object is null it will not be rendered. |
-| render-mode | `RenderMode` | No | Instructs the tag helper renderer how to load the image (e.g. Default&ast;, Eager or Lazy) |
+| drop-model | `IImage?` | Yes | This field is required and is nullable to allow for data binding flexibility. If the object is null it will not be rendered. |
+| loading-mode | `LoadingMode` | No | Instructs the tag helper renderer how to load the image (e.g. Default&ast;, Eager or Lazy) |
 
 &ast; Default is up to the tag helper renderer to decide.
+
+## drop-picture
+
+**TagHelperRenderer:** `IDropPictureTagHelperRenderer`.
+
+Renders a `IImage` object as a picture HTML tag.
+
+### Tag Requirements
+
+Must use a `picture` with a `drop-model` attribute with or without a closing tag.
+
+**Note:** This tag is restricted to only have `img` tags as children. The optional `img` tag is used to control the markup attributes of the picture. It's optional because if one does not exist an `img` HTML tag will be generated for you.
+
+### Properties
+
+| Name | Type | Required | Notes |
+| --- | --- | --- | --- |
+| drop-model | `IImage?` | Yes | This field is required and is nullable to allow for data binding flexibility. If the object is null it will not be rendered. |
+| loading-mode | `LoadingMode` | No | Instructs the tag helper renderer how to load the image (e.g. Default&ast;, Eager or Lazy) |
+
+&ast; Default is up to the tag helper renderer to decide.
+
 
 ### Usage
 
 ```razor
 @* output an image with the default loading option *@
-<drop-image model="Model.Image" />
+<picture drop-model="Model.Image" />
+
+@* output an image with the default loading option *@
+<picture drop-model="Model.Image"></picture>
+
+@* output an image with the default loading option *@
+<picture drop-model="Model.Image">
+  <img class="photo" />
+</picture>
 
 @* output a lazy image *@
-<drop-image model="Model.Image" render-mode="Lazy" />
+<picture drop-model="Model.Image" loading-mode="Lazy" />
 
-@* output a image with attributes *@
-<drop-image model="Model.Image" class="hero-image" />
+@* output a image with attributes on both the picture *@
+<picture drop-model="Model.Image" class="hero-image" />
+
+@* output a image with attributes on both the picture and the img *@
+<picture drop-model="Model.Image" class="hero-image">
+  <img class="hero-image__img" />
+</picture>
+```
+
+## drop-picture-image
+
+**TagHelperRenderer:** `IDropPictureImgTagHelperRenderer`.
+
+Renders a `IImage` object as an `img` HTML tag within a picture HTML tag.
+
+### Tag Requirements
+
+Must use an `img` without a closing tag within a `picture` tag that has a _drop-model_ attribute.
+
+### Properties
+
+None. Properties should be set on parent drop-picture tag.
+
+### Usage
+
+@* output an image with the default loading option *@
+<picture drop-model="Model.Image">
+  <img class="photo" />
+</picture>
+
+@* output an image with the lazy loading option *@
+<picture drop-model="Model.Image" loading-mode="Lazy">
+  <img class="photo" />
+</picture>
+
+@* output a image with attributes on both the picture and the img *@
+<picture drop-model="Model.Image" class="hero-image">
+  <img class="hero-image__img" />
+</picture>
 ```
 
 ## drop-link
