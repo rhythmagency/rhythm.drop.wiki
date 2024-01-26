@@ -4,6 +4,8 @@ These tag helpers are intended to provide the developer with a common markup ent
 
 All tag helpers will have an accompanying tag helper renderer which allows the developer to override how the tag helper will modify the `TagHelperOutput`. A default implementation of a tag helper renderer will always be provided.
 
+**Note:** All of these tag helpers will use an [Order](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.razor.taghelpers.taghelper.order) value set to 0. If you are planning on using a tag helper which works along side this tag helpers you may need to set an Order value higher or lower to ensure it is used before or after respectively.
+
 ## drop-attributes
 
 **TagHelperRenderer:** `IDropAttributesTagHelperRenderer`.
