@@ -197,6 +197,7 @@ None. Properties should be set on parent drop-picture tag.
 
 ### Usage
 
+```razor
 @* output an image with the default loading option *@
 <picture drop-model="Model.Image">
   <img class="photo" />
