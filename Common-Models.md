@@ -8,6 +8,16 @@ Used by the following tag helpers:
 * [drop-components](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-components)
 * [drop-component](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-component)
 
+## Elements
+
+`IElement` is an item which is used by a Component. Elements do not function by themselves but they are generally self contained.
+
+The intention is they are reusable or repeatable objects for when creating a standalone component would not make sense. Think carousel items or team member cards.
+
+Used by the following tag helpers:
+* [drop-elements](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-elements)
+* [drop-element](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-element)
+
 ## Images
 
 `IImage` represents a single image. This image can have a sourceset, url and alt text.
