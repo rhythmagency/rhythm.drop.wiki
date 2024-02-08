@@ -16,6 +16,8 @@ Building an `IImage` can be done manually or using the `IImageBuilderFactory`.
 
 Used by the following tag helpers:
 * [drop-image](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-image)
+* [drop-picture](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-picture)
+  * [drop-picture-image](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-picture-image)
 
 ## Links
 
