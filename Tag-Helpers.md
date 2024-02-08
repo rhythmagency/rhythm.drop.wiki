@@ -295,7 +295,7 @@ Must use a `drop-modals` without a closing tag.
 
 ## drop-modal
 
-**TagHelperRenderer:** `IDropComponentsTagHelperRenderer`. (used under the hood as `IModal` inherit from `IComponent`).
+**TagHelperRenderer:** `IDropModalsTagHelperRenderer`.
 
 Renders a single `IModal` object.
 
@@ -310,7 +310,6 @@ The modal will be wrapped in a ComponentMetaData<TModalType> class. This class c
 | Name | Type | Required | Notes |
 | --- | --- | --- | --- |
 | model | `IModal?` | Yes | This field is required and is nullable to allow for data binding flexibility. If the object is null it will not be rendered. |
-| level | `int` | No | The level to render the current modal at. This may be useful for manually rendering a collection of components that are rendered differently when nested. |
 | section | `string?` | No | Provides an optional section of where this component is rendered. |
 | theme | `string?` | No | Theme used to render this model. Used as a part of the view finding process. If no value is provided the default theme will be used instead. |
 
@@ -320,10 +319,10 @@ The modal will be wrapped in a ComponentMetaData<TModalType> class. This class c
 @* output a modal *@
 <drop-modal model="Model.Modal" />
 
-@* output a modal with a custom theme and level of 2 *@
-<drop-modal model="Model.Modal" theme="CustomTheme" level="2" />
+@* output a modal with a custom theme *@
+<drop-modal model="Model.Modal" theme="CustomTheme" />
 ```
 
 HTML attributes provided by drop-modal are passed through to the view name and can be outputted using the `drop-attributes` tag helper.
 
-The values will be found in the `ComponentMetaData.Attributes` property.
+The values will be found in the `ModalMetaData.Attributes` property. Additionally `ModalMetaData.AllAttributes()` will contains all the attributes from the `ModalMetaData.Attributes` property and the `Model.Modal.Attributes` property too.
