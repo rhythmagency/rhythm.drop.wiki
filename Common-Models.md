@@ -12,7 +12,7 @@ Used by the following tag helpers:
 
 `IImage` represents a single image. This image can have a sourceset, url and alt text.
 
-Building an `IImage` can be done manually or using the `IImageBuilderFactory`.
+Building an `IImage` can be done manually or using the `IImageBuilder`.
 
 Used by the following tag helpers:
 * [drop-image](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-image)
@@ -23,7 +23,7 @@ Used by the following tag helpers:
 
 `ILink` represents an interactive element on the page. This could be an anchor tag or `IModalLink` which supports `IModal` content.
 
-Building an `ILink` can be done manually or using the `ILinkBuilderFactory`.
+Building an `ILink` can be done manually or using the `ILinkBuilder`.
 
 Used by the following tag helpers:
 * [drop-link](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-link)
