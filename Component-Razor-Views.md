@@ -1,4 +1,4 @@
-By default models like `IComponent` and `IModel` (which extends `IComponent`) use a convention system to render their content. This is somewhat of a replacement for `Html.DisplayFor` or `Html.EditorFor`.
+By default models like `IComponent` use a convention system to render their content. This is somewhat of a replacement for `Html.DisplayFor` or `Html.EditorFor`.
 
 Each `IComponent` has a `ViewName` property which will be used in the view finding process when used with certain tag helpers.
 
@@ -17,7 +17,7 @@ public sealed record MyComponent(string Text) : IComponent
 
 ```
 
-Using the default implementation, configuration and theme this will be located at */Views/DropComponents/Default/MyComponent.cshtml*.
+Using the default implementation, configuration and theme this will be located at */Views/Drop/Default/Components/MyComponent.cshtml*.
 
 Then the razor file would look like this:
 
