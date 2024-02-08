@@ -114,6 +114,88 @@ HTML attributes provided by drop-component are passed through to the view name a
 
 The values will be found in the `ComponentMetaData.Attributes` property.
 
+## drop-elements
+
+**TagHelperRenderer:** `IDropElementsTagHelperRenderer`.
+
+Renders a read only collection of `IElement` objects.
+
+The element will be wrapped in a ElementMetaData<TElementType> class. This class contains additional meta data such as the element's position within the collection, the theme and any attributes passed through.
+
+### Tag Requirements
+
+Must use a `drop-elements` without a closing tag.
+
+### Properties
+
+| Name | Type | Required | Notes |
+| --- | --- | --- | --- |
+| model | `IReadOnlyCollection<IElement>` | Yes | If an empty collection is provided the default tag helper renderer will not rendered any output. |
+| section | `string?` | No | Provides an optional section of where this element is rendered. |
+| tag-name | `string?` | No | The container tag helper to wrap this collection of elements in. The default tag helper render will not output a tag if there is no value provided. If attributes are provided a value for this property will be required so they can be rendered too |
+| theme | `string?` | No | Theme used to render this collection. Used as a part of the view finding process. If no value is provided the default theme will be used instead. |
+
+### Usage
+
+```razor
+@* output elements without a wrapping tag *@
+<drop-elements model="Model.Elements" />
+
+@* output elements without a wrapping tag and a custom theme *@
+<drop-elements model="Model.Elements" theme="CustomTheme" />
+
+@* output elements with a wrapping tag and attributes *@
+<drop-elements model="Model.Elements" tag-name="section" class="section-content" data-target="content" />
+```
+
+## drop-element
+
+**TagHelperRenderer:** `IDropElementsTagHelperRenderer`.
+
+Renders a single `IElement` object.
+
+### Tag Requirements
+
+Must use a `drop-element` without a closing tag.
+
+The element will be wrapped in a ElementMetaData<TElementType> class. This class contains additional meta data such as the element's position within the collection, the theme and any attributes passed through.
+
+A single element with no property overrides to the index or position will be treated in the same way as a collection of one element.
+
+### Properties
+
+| Name | Type | Required | Notes |
+| --- | --- | --- | --- |
+| model | `IElement?` | Yes | This field is required and is nullable to allow for data binding flexibility. If the object is null it will not be rendered. |
+| section | `string?` | No | Provides an optional section of where this element is rendered. |
+| index | `int` | No | The index of the current element at. This may be useful for manually rendering a collection of elements. |
+| total | `int` | No | The total number of elements within a collection.  This may be useful for manually rendering a collection of elements. |
+| theme | `string?` | No | Theme used to render this model. Used as a part of the view finding process. If no value is provided the default theme will be used instead. |
+
+### Usage
+
+```razor
+@* output a element *@
+<drop-element model="Model.Element" />
+
+@* output a element with a custom theme *@
+<drop-element model="Model.Element" theme="CustomTheme" />
+
+@* manually rendering a collection elements *@
+@{
+var total = Model.Elements.Count();
+var index = 0;
+}
+@foreach (var element in Model.Elements) {
+<drop-element model="element" index="@index" total="@total" class="content-item" data-target="item" />
+index++;
+}
+```
+
+HTML attributes provided by drop-element are passed through to the view name and can be outputted using the `drop-attributes` tag helper.
+
+The values will be found in the `ElementMetaData.Attributes` property.
+
 ## drop-image
 
 **TagHelperRenderer:** `IDropImageTagHelperRenderer`.
@@ -303,7 +385,7 @@ Renders a single `IModal` object.
 
 Must use a `drop-modal` without a closing tag.
 
-The modal will be wrapped in a ComponentMetaData<TModalType> class. This class contains additional meta data such as the modal's level, the theme and any attributes passed through.
+The modal will be wrapped in a ModalMetaData<TModalType> class. This class contains additional meta data such as the modal's level, the theme and any attributes passed through.
 
 ### Properties
 
