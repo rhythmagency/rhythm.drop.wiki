@@ -255,11 +255,11 @@ Must use a `drop-link` tag with or without a closing tag.
 
 ## drop-modals
 
-**TagHelperRenderer:** `IDropComponentsTagHelperRenderer` (used under the hood as `IModal` inherit from `IComponent`).
+**TagHelperRenderer:** `IDropModalsTagHelperRenderer`
 
 Renders all persisted `IModal` for the request or optionally a read only collection of `IModal` objects.
 
-The modals will be wrapped in a ComponentMetaData<TComponentType> class. This class contains additional meta data such as the component's level, position within the collection, the theme and any attributes passed through.
+The modals will be wrapped in a ModalMetaData<TModalType> class. This class contains additional meta data such as the theme, section and any attributes passed through.
 
 ### Tag Requirements
 
@@ -270,7 +270,6 @@ Must use a `drop-modals` without a closing tag.
 | Name | Type | Required | Notes |
 | --- | --- | --- | --- |
 | model | `IReadOnlyCollection<IModal>` | No | If an empty collection is provided the tag helper renderer will attempt to get any persisted modals for the current request. |
-| level | `int` | No | The level to render the current modals at. This may be useful for components within the modals that are rendered differently when nested |
 | section | `string?` | No | Provides an optional section of where this component is rendered. |
 | tag-name | `string?` | No | The container tag helper to wrap this collection of modals in. The default tag helper render will not output a tag if there is no value provided. If attributes are provided a value for this property will be required so they can be rendered too |
 | theme | `string?` | No | Theme used to render this collection. Used as a part of the view finding process. If no value is provided the default theme will be used instead. |
@@ -282,7 +281,7 @@ Must use a `drop-modals` without a closing tag.
 <drop-modals />
 
 @* output request persisted modals without a wrapping tag and a custom theme *@
-<drop-modals theme="CustomTheme" level="2" />
+<drop-modals theme="CustomTheme" />
 
 @* output request persisted modals with a wrapping tag and attributes *@
 <drop-modals tag-name="section" class="section-modals" data-target="modals" />
