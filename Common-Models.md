@@ -45,3 +45,8 @@ The intention is they are reusable or repeatable objects for when creating a sta
 Used by the following tag helpers:
 * [drop-subcomponents](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-subcomponents)
 * [drop-subcomponent](/rhythmagency/rhythm.drop/wiki/Tag-Helpers#drop-subcomponent)
+
+> [!IMPORTANT]
+> Subcomponents are not the same as nested components.
+> 
+> A nested component can still function by itself outside of the context of component it is currently being rendered in.
