@@ -12,11 +12,11 @@ Here is the default configuration. As this is default configuration this config 
         "Drop": {
             "Rendering": {
                 "DefaultTheme": "Default",
-                "ViewPathPattern": "~/Views/Drop/{Theme}/{ItemType}/{ViewName}.cshtml",
-                "ItemTypes": {
+                "ViewPathPattern": "~/Views/Drop/{Theme}/{ViewType}/{ViewName}.cshtml",
+                "ViewTypes": {
                     "Components": "Components",
-                    "Elements": "Elements",
-                    "Modals": "Modals"
+                    "Modals": "Modals",
+                    "Subcomponents": "Subcomponents"
                 }
             }
         }
@@ -32,12 +32,12 @@ This feature is used by the `IDefaultThemeHelper`. If you have a custom implemen
 
 ### ViewPathPattern
 
-This is the pattern used to discover views paths for renderable items (e.g. Components, Elements or Modals). This contains some tokens (**ItemType** and **Theme** are optional):
+This is the pattern used to discover views paths for renderable items (e.g. Components, Modals or Subcomponents). This contains some tokens (**ViewType** and **Theme** are optional):
 
  - **Theme**: This token will be replaced by the current theme
- - **ItemType**: This token will be replaced by the current item type (e.g. Component, Element or Modal). The output value is determined by the ItemTypes configuration.
+ - **ViewType**: This token will be replaced by the current view type (e.g. Component, Modal or Subcomponent). The output value is determined by the ViewTypes configuration.
  - **ViewName**: This token will be replaced by the current item's view name
 
-### ItemTypes
+### ViewTypes
 
-These are values used by the `{ItemType}` replacement token.
+These are values used by the `{ViewType}` replacement token.
